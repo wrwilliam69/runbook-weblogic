@@ -929,10 +929,10 @@ EOF</pre></div></div>
       <div class="flow-step"><div class="flow-dot">2</div><div class="flow-content">
         <div class="flow-title">Configurar contraseña del administrador</div>
         <pre><span class="cmd">cd</span>(<span class="val">'/Security/base_domain/User/weblogic'</span>)
-<span class="cmd">cmo.setPassword</span>(<span class="val">'Weblogic1!'</span>)
+<span class="cmd">cmo.setPassword</span>(<span class="val">'TU_PASSWORD_ADMIN'</span>)
 <span class="cm"># Navega al nodo de seguridad y define la contraseña del usuario weblogic</span></pre>
         <div class="card info"><div class="ct">ℹ️ Requisitos de contraseña WebLogic</div>
-        <p>Mínimo 8 caracteres, debe incluir número y carácter especial. <code>Weblogic1!</code> cumple: mayúscula + número + signo.</p></div>
+        <p>Mínimo 8 caracteres, debe incluir número y carácter especial. Usa una tuya que cumpla: mayúscula + número + signo. No la escribas en este runbook.</p></div>
       </div></div>
 
       <div class="flow-step"><div class="flow-dot">3</div><div class="flow-content">
@@ -1195,7 +1195,7 @@ Source: My IP               <span class="cm"># AWS detecta tu IP pública autom�
         <pre>Name:           MiLabAWS           <span class="cm"># cualquier nombre descriptivo</span>
 Connection URL: http://IP:7001     <span class="cm"># IP pública de la instancia, sin 's'</span>
 Username:       weblogic
-Password:       Weblogic1!</pre>
+Password:       TU_PASSWORD_ADMIN</pre>
       </div></div>
       <div class="flow-step"><div class="flow-dot">3</div><div class="flow-content">
         <div class="flow-title">Opciones importantes</div>
@@ -1203,7 +1203,7 @@ Password:       Weblogic1!</pre>
 Use Web Authentication:  false</pre>
         <div class="card warn"><div class="ct">⚠️ Error "token" o "Unauthorized"</div>
         <p>Si aparece error de token → activar "Make Insecure Connection" (toggle ON azul).<br>
-        Si aparece "Unauthorized" → verificar usuario <code>weblogic</code> y contraseña <code>Weblogic1!</code> con mayúscula y número exactos.</p></div>
+        Si aparece "Unauthorized" → verificar usuario <code>weblogic</code> y contraseña <code>TU_PASSWORD_ADMIN</code> tal como la definiste al instalar.</p></div>
       </div></div>
     </div>
   </div>
@@ -1407,7 +1407,7 @@ WantedBy=multi-user.target</pre>
 <span class="cm"># Dentro de WLST:</span>
 <span class="cmd">readTemplate</span>(<span class="val">'/u01/app/oracle/middleware/wlserver/common/templates/wls/wls.jar'</span>)
 <span class="cmd">cd</span>(<span class="val">'/Security/base_domain/User/weblogic'</span>)
-<span class="cmd">cmo.setPassword</span>(<span class="val">'Weblogic1!'</span>)
+<span class="cmd">cmo.setPassword</span>(<span class="val">'TU_PASSWORD_ADMIN'</span>)
 <span class="cmd">cd</span>(<span class="val">'/Servers/AdminServer'</span>)
 <span class="cmd">set</span>(<span class="val">'ListenPort'</span>, <span class="arg">7001</span>)
 <span class="cmd">setOption</span>(<span class="val">'OverwriteDomain'</span>, <span class="val">'true'</span>)
@@ -1437,13 +1437,13 @@ WantedBy=multi-user.target</pre>
 Name:                    MiLabAWS
 Connection URL:          http://&lt;IP-PUBLICA&gt;:7001   <span class="cm"># sin 's'</span>
 Username:                weblogic
-Password:                Weblogic1!
+Password:                TU_PASSWORD_ADMIN
 Make Insecure Connection: ON                         <span class="cm"># toggle azul</span>
 Use Web Authentication:  false</pre>
         <table>
           <tbody><tr><th>Error</th><th>Causa</th><th>Solución</th></tr>
           <tr><td>Token error</td><td>Make Insecure Connection está OFF</td><td>Activar toggle → ON</td></tr>
-          <tr><td>Unauthorized</td><td>Usuario o contraseña incorrectos</td><td>Verificar: weblogic / Weblogic1! (W mayúscula, 1, !)</td></tr>
+          <tr><td>Unauthorized</td><td>Usuario o contraseña incorrectos</td><td>Verificar: weblogic / TU_PASSWORD_ADMIN</td></tr>
           <tr><td>Cannot connect</td><td>Puerto 7001 no abierto o IP cambió</td><td>Verificar Security Group + IP pública actualizada</td></tr>
         </tbody></table>
       </div></div>
@@ -4144,7 +4144,7 @@ Test query:     SELECT 1 FROM DUAL    <span class="cm"># WebLogic verifica que l
     <table>
       <tbody><tr><th>Error</th><th>Causa</th><th>Solución</th></tr>
       <tr><td class="tc">Token error</td><td>Make Insecure Connection está OFF</td><td>Activar toggle → ON (azul)</td></tr>
-      <tr><td class="tc">Unauthorized</td><td>Usuario o contraseña incorrectos</td><td>weblogic / Weblogic1! — W mayúscula + 1 + !</td></tr>
+      <tr><td class="tc">Unauthorized</td><td>Usuario o contraseña incorrectos</td><td>weblogic / TU_PASSWORD_ADMIN</td></tr>
       <tr><td class="tc">Cannot connect</td><td>Puerto 7001 no abierto o IP cambió</td><td>Actualizar Security Group + URL con nueva IP</td></tr>
       <tr><td class="tc">Not edit lock owner</td><td>Sesión anterior tiene el lock de edición</td><td>Verificar logs EC2 — el Commit puede haberse ejecutado igual</td></tr>
       <tr><td class="tc">Save button disabled</td><td>Campo cache no activado</td><td>Activar el toggle de cache field primero</td></tr>
